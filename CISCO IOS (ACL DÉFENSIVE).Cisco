@@ -1,0 +1,14 @@
+conf t
+
+ip access-list extended LOGISTIQUE_DEFENSE
+
+deny ip host 203.0.113.15 any
+deny ip host 198.51.100.22 any
+
+permit ip any any
+
+interface GigabitEthernet0/1
+ip access-group LOGISTIQUE_DEFENSE in
+
+end
+write memory
